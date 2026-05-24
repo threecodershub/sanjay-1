@@ -1,0 +1,211 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Tamil wedding cinematic design system.
+ * Deep maroon, antique gold, ivory, sandalwood beige, brass.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Tangerine:wght@400;700&family=Noto+Serif+Tamil:wght@400;600;700&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-maroon: var(--maroon);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+  --color-sandalwood: var(--sandalwood);
+  --color-copper: var(--copper);
+  --color-ink: var(--ink);
+  --font-display: "Cinzel", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Tangerine", cursive;
+  --font-tamil: "Noto Serif Tamil", serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Brand palette */
+  --ink: oklch(0.14 0.04 25);             /* near-black with maroon tint */
+  --maroon: oklch(0.30 0.13 22);          /* deep maroon */
+  --maroon-deep: oklch(0.20 0.10 22);
+  --gold: oklch(0.78 0.14 82);            /* antique gold */
+  --gold-soft: oklch(0.88 0.10 88);
+  --ivory: oklch(0.965 0.02 85);
+  --sandalwood: oklch(0.86 0.05 78);
+  --copper: oklch(0.55 0.13 45);
+
+  --background: oklch(0.14 0.035 25);
+  --foreground: oklch(0.965 0.02 85);
+  --card: oklch(0.18 0.05 22);
+  --card-foreground: oklch(0.965 0.02 85);
+  --popover: oklch(0.18 0.05 22);
+  --popover-foreground: oklch(0.965 0.02 85);
+  --primary: oklch(0.78 0.14 82);
+  --primary-foreground: oklch(0.18 0.05 22);
+  --secondary: oklch(0.30 0.13 22);
+  --secondary-foreground: oklch(0.965 0.02 85);
+  --muted: oklch(0.24 0.06 25);
+  --muted-foreground: oklch(0.78 0.05 80);
+  --accent: oklch(0.55 0.13 45);
+  --accent-foreground: oklch(0.965 0.02 85);
+  --destructive: oklch(0.55 0.22 28);
+  --destructive-foreground: oklch(0.98 0.02 85);
+  --border: oklch(0.78 0.14 82 / 0.25);
+  --input: oklch(0.78 0.14 82 / 0.2);
+  --ring: oklch(0.78 0.14 82 / 0.5);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.18 0.05 22);
+  --sidebar-foreground: oklch(0.965 0.02 85);
+  --sidebar-primary: oklch(0.78 0.14 82);
+  --sidebar-primary-foreground: oklch(0.18 0.05 22);
+  --sidebar-accent: oklch(0.24 0.06 25);
+  --sidebar-accent-foreground: oklch(0.965 0.02 85);
+  --sidebar-border: oklch(0.78 0.14 82 / 0.2);
+  --sidebar-ring: oklch(0.78 0.14 82 / 0.5);
+
+  --gradient-gold: linear-gradient(135deg, #d4a850 0%, #f5e6a8 45%, #b8862e 100%);
+  --gradient-temple: radial-gradient(ellipse at top, oklch(0.30 0.13 22 / 0.6), oklch(0.10 0.04 25) 70%);
+  --shadow-glow: 0 0 60px oklch(0.78 0.14 82 / 0.35), 0 0 120px oklch(0.78 0.14 82 / 0.15);
+  --shadow-deep: 0 30px 80px -20px oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-serif);
+    background-image:
+      radial-gradient(ellipse at top, oklch(0.30 0.13 22 / 0.5), transparent 60%),
+      radial-gradient(ellipse at bottom, oklch(0.55 0.13 45 / 0.15), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.02em; }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px oklch(0.78 0.14 82 / 0.4));
+  }
+  .font-script { font-family: var(--font-script); }
+  .font-display { font-family: var(--font-display); }
+  .font-tamil { font-family: var(--font-tamil); }
+  .glow-gold { box-shadow: var(--shadow-glow); }
+  .border-gold { border: 1px solid oklch(0.78 0.14 82 / 0.4); }
+  .bg-temple { background: var(--gradient-temple); }
+  .ornament-divider {
+    background: linear-gradient(90deg, transparent, oklch(0.78 0.14 82 / 0.6), transparent);
+    height: 1px;
+  }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  45% { opacity: 0.85; filter: brightness(1.15); }
+  55% { opacity: 0.95; filter: brightness(0.9); }
+}
+@keyframes floatUp {
+  0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.9; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes drift {
+  0% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(20px,-30px,0); }
+  100% { transform: translate3d(0,0,0); }
+}
+@keyframes smokeRise {
+  0% { transform: translateY(20%) scale(1); opacity: 0; }
+  40% { opacity: 0.5; }
+  100% { transform: translateY(-40%) scale(1.4); opacity: 0; }
+}
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fireworkBurst {
+  0% { transform: scale(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes sway {
+  0%,100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.animate-flicker { animation: flicker 2.4s ease-in-out infinite; }
+.animate-floatUp { animation: floatUp linear infinite; }
+.animate-twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+.animate-drift { animation: drift 9s ease-in-out infinite; }
+.animate-smoke { animation: smokeRise 8s ease-in-out infinite; }
+.animate-ringSpin { animation: ringSpin 10s linear infinite; }
+.animate-sway { animation: sway 5s ease-in-out infinite; transform-origin: top center; }
+.shimmer-gold {
+  background: linear-gradient(90deg, #b8862e, #f5e6a8, #d4a850, #f5e6a8, #b8862e);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+}
